@@ -103,7 +103,7 @@ If `uv run pytest` fails with "Failed to spawn: `pytest`", the virtual environme
 
 A LaunchAgent, `~/Library/LaunchAgents/com.lore.pipeline.plist`, runs `uv run lore all` daily at 6:30 AM. A run missed while the machine sleeps fires on wake. The loop is short: members upload zips in the app, `pull` imports them, and `publish` puts fresh scores where the app reads them.
 
-As of 2026-09-30 the plist still points at `/Users/zachshort/Projects/movies`, the old location of this project. That folder no longer holds the pipeline, so every run fails with "Failed to spawn: `lore`", and the log there is the only record. The last successful run in this repo's `data/pipeline.log` is 2026-08-27. To repair it, change the `cd` target and the two log paths in the plist to `/Users/zachshort/Projects/lore`, then reload the agent:
+As of 2026-09-30 the plist still points at `/Users/zachshort/Developer/sandbox/movies`, the old location of this project. That folder no longer holds the pipeline, so every run fails with "Failed to spawn: `lore`", and the log there is the only record. The last successful run in this repo's `data/pipeline.log` is 2026-08-27. To repair it, change the `cd` target and the two log paths in the plist to `/Users/zachshort/Developer/zach-short/lore`, then reload the agent:
 
 ```bash
 launchctl bootout gui/$(id -u)/com.lore.pipeline

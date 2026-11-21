@@ -71,7 +71,7 @@ cmd_help() {
 
 cmd_shell() {
   cat <<'EOF'
-lore() { "$HOME/Projects/lore/scripts/lore" "$@"; }
+lore() { "$HOME/Developer/zach-short/lore/scripts/lore" "$@"; }
 
 _lore_complete() {
   local -a subcmds
