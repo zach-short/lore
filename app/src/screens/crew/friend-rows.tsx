@@ -9,7 +9,6 @@ type ProfileRowProps = {
   actionsSlot?: ReactNode;
 };
 
-/** One person, one line: name + handle on the left, actions on the right. */
 export function ProfileRow({ profile, noteSlot, actionsSlot }: ProfileRowProps) {
   return (
     <View className="flex-row items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3">

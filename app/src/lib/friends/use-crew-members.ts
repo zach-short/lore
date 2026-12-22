@@ -9,17 +9,11 @@ import type { Member } from "@/lib/lore";
 import type { Profile } from "@/lib/supabase";
 
 export type CrewMembers = {
-  /** payload members in your crew (you + accepted friends), payload order */
   members: Member[];
-  /** crew profiles the pipeline hasn't scored yet (they land on the next reel) */
   pendingProfiles: Profile[];
-  /** true while the profile/friends reads are still in flight */
   isPending: boolean;
 };
 
-/* Your crew = you + accepted friends, matched to the payload by Letterboxd
-   username. With Supabase unconfigured (local dev) the payload roster is the
-   crew, exactly as before friends existed. */
 export function useCrewMembers(payloadMembers: Member[]): CrewMembers {
   const { session } = useAuth();
   const profileQuery = useProfile();

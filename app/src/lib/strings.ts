@@ -1,8 +1,5 @@
 import type { Aggregation, Mode } from "@/lib/lore";
 
-/* Every user-facing string lives here so wording can't fork across screens
-   (and one day across platforms). Keep the pipeline's honest voice. */
-
 export const MODES: { key: Mode; label: string }[] = [
   { key: "blind", label: "Blind spot" },
   { key: "evangelist", label: "Evangelist" },

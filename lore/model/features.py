@@ -10,13 +10,13 @@ import sqlite3
 from dataclasses import dataclass
 
 BLOCK_WEIGHTS = {
-    "g": 1.0,   # genres
-    "kw": 1.5,  # keywords carry the "dark comedy / heist / slow cinema" flavor
-    "d": 1.2,   # directors
-    "a": 0.5,   # top-5 cast
-    "dec": 0.4, # decade
-    "l": 0.4,   # original language
-    "rt": 0.2,  # runtime bucket
+    "g": 1.0,
+    "kw": 1.5,
+    "d": 1.2,
+    "a": 0.5,
+    "dec": 0.4,
+    "l": 0.4,
+    "rt": 0.2,
 }
 KEYWORD_MIN_DF = 4
 KEYWORD_VOCAB_CAP = 800

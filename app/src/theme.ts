@@ -1,8 +1,3 @@
-/* JS-side render of the design tokens for consumers that cannot read CSS
-   variables (NativeTabs colors, the navigation theme, expo-image placeholders).
-   The single source of truth is src/global.css — names and values must match
-   it; change both together. */
-
 export type Palette = {
   bg: string;
   surface: string;

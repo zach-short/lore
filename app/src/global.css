@@ -8,10 +8,6 @@
   }
 }
 
-/* ── lore tokens ──────────────────────────────────────────────────────
-   One definition per token, resolved per color scheme with light-dark().
-   Dark is the primary design ("house lights down"); light is the matinee.
-   Components never use raw hex — only the semantic names registered below. */
 :root {
   --mn-bg: light-dark(#f7f2e9, #16120d);
   --mn-surface: light-dark(#fffdf8, #201a13);
@@ -46,12 +42,10 @@
     --color-bad: var(--mn-bad);
     --color-veil: var(--mn-veil);
 
-    /* Billing-block display face, loaded via expo-font in the root layout. */
     --font-display: BebasNeue_400Regular, "Arial Narrow", sans-serif;
   }
 }
 
-/* Platform font stacks for body text. */
 @media ios {
   :root {
     --font-sans: system-ui;

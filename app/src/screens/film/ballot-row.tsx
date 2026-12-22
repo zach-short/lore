@@ -9,8 +9,6 @@ type BallotRowProps = {
   conf: ConfBands;
 };
 
-/** One member's line on the ballot: their real rating if they've seen it,
-    otherwise the model's prediction with its confidence and its reasons. */
 export function BallotRow({ member, film, conf }: BallotRowProps) {
   const seen = seenOf(film, member.id);
   const score = scoreOf(film, member.id);

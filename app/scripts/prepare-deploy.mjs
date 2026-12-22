@@ -1,9 +1,3 @@
-/* Stages dist/ into .deploy/lore for a prebuilt Vercel deploy — the manual
-   escape hatch next to the Vercel Git build, which runs `vercel-build` from
-   the repo-root vercel.json instead. Routing config has one source of truth
-   (that same vercel.json); the build fields are stripped on the way in,
-   because the staging dir is already built and must not be rebuilt.
-   Run via `bun run deploy:web` (export → stage → vercel deploy --prod). */
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

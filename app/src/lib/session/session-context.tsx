@@ -22,7 +22,6 @@ import type { ReactNode } from "react";
 const STORAGE_KEY = "lore-app-v1";
 
 export type SessionState = {
-  /** null = everyone (the default before anyone fiddles with chips) */
   subset: MemberId[] | null;
   mode: Mode;
   agg: Aggregation;
@@ -132,8 +131,6 @@ export function useSession(): SessionContextValue {
   return value;
 }
 
-/** Effective subset against the live member list; stale saved ids fall back to
-    everyone, but a deliberately emptied selection stays empty. */
 export function effectiveSubset(
   subset: MemberId[] | null,
   members: Member[],

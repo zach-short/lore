@@ -29,15 +29,12 @@ export type CardContext = {
   region: string | undefined;
 };
 
-/** Everything the Tonight screen renders, derived in one place. */
 export function useTonight() {
   const query = useLoreData();
   const { state, dispatch } = useSession();
   const data = query.data;
 
   const payloadMembers = useMemo(() => data?.members ?? [], [data]);
-  /* Tonight's pickable crew is you + your accepted friends — the member
-     picker IS choosing who's part of the movie night. */
   const crew = useCrewMembers(payloadMembers);
   const members = crew.members;
   const subset = useMemo(

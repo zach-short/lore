@@ -6,7 +6,6 @@ import { Text, View } from "@/tw";
 
 import { ProfileRow, RowButton } from "./friend-rows";
 
-/** Incoming requests to answer, outgoing ones to wait on (or take back). */
 export function FriendRequests() {
   const { session } = useAuth();
   const friendsQuery = useFriends();

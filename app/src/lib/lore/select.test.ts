@@ -35,9 +35,6 @@ describe("computeResults", () => {
   });
 });
 
-/* Integration against the real pipeline output when it's present (site/data.json
-   two levels up). Pins the SCOPING §8 acceptance shape: a healthy blind-spot
-   pool for the full group, every result carrying a finite sort key. */
 const realDataPath = fileURLToPath(
   new URL("../../../../site/data.json", import.meta.url),
 );

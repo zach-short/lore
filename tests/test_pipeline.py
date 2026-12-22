@@ -78,7 +78,6 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     seed_group(cfg, conn)
     run_pipeline(cfg, conn, tmdb_factory)
 
-    # --- resolution ---
     def status(where, arg):
         return conn.execute(
             f"SELECT resolution_status s FROM film WHERE {where}", (arg,)
@@ -90,7 +89,6 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     report = cfg.report_path.read_text(encoding="utf-8")
     assert "The Double" in report and "Ghost Unfound" in report
 
-    # interacted films auto-resolve rate ≥ 97% excluding the two deliberate traps
     total = conn.execute(
         "SELECT count(*) c FROM film WHERE kind!='tv' AND id IN "
         "(SELECT film_id FROM interaction)"
@@ -101,7 +99,6 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     ).fetchone()["c"]
     assert resolved >= total - 2
 
-    # --- pool ---
     pool = conn.execute("SELECT count(*) c FROM film WHERE pool=1").fetchone()["c"]
     assert 0 < pool <= cfg.pool_max_films
     unenriched_pool = conn.execute(
@@ -110,7 +107,6 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     ).fetchone()["c"]
     assert unenriched_pool == 0
 
-    # --- scores ---
     n_vec_films = conn.execute(
         "SELECT count(*) c FROM score WHERE member_id="
         "(SELECT id FROM member WHERE username='zach')"
@@ -136,7 +132,7 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     gabe_conf = conn.execute(
         "SELECT max(confidence) c FROM score WHERE member_id=?", (gabe_id,)
     ).fetchone()["c"]
-    assert gabe_conf < 0.25  # few ratings → wildcard territory
+    assert gabe_conf < 0.25
 
     comp = conn.execute(
         """SELECT s.components FROM score s JOIN film f ON f.id=s.film_id
@@ -146,7 +142,6 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     x = json.loads(comp)
     assert x["c"], "reason components must exist for a well-matched film"
 
-    # --- build ---
     data = json.loads((cfg.site_dir / "data.json").read_text(encoding="utf-8"))
     assert [m["name"] for m in data["members"]] == ["Zach", "Colin", "Gabe"]
     titles = {f["title"] for f in data["films"]}
@@ -156,14 +151,10 @@ def test_full_pipeline(project, tmdb_factory, capsys):
     assert len(f22["sc"]) == 3
     assert f22["pv"]["f"] or f22["pv"]["r"]
 
-    # --- idempotency: re-run everything, counts stable ---
     n_int = conn.execute("SELECT count(*) c FROM interaction").fetchone()["c"]
     run_pipeline(cfg, conn, tmdb_factory)
     assert conn.execute("SELECT count(*) c FROM interaction").fetchone()["c"] == n_int
 
-    # --- overrides: fix the ambiguous film by internal id (~key). tmdb 9090
-    # already exists as a discover-created row, so this also exercises the
-    # duplicate-merge path.
     amb = conn.execute("SELECT id FROM film WHERE lb_slug='the-double-2013'").fetchone()
     (cfg.root / "overrides.yaml").write_text(
         yaml.safe_dump({f"~{amb['id']}": 9090}), encoding="utf-8"

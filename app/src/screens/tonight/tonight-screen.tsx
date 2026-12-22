@@ -73,8 +73,6 @@ export function TonightScreen() {
     );
   }
   if (!members.length) {
-    /* The reel has members, just none of them yours yet — new signup whose
-       scores land on the next pipeline run, before adding any friends. */
     return (
       <ScreenShell>
         <DataEmpty

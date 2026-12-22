@@ -1,4 +1,3 @@
-/* Every key starts with its domain root so domain-wide invalidation works. */
 export const queryKeys = {
   lore: {
     all: ["lore"] as const,

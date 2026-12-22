@@ -4,7 +4,6 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT"
 
-# name:one-line description — single source of truth for both the menu and completion
 COMMANDS=(
   "dev:Run the app (Expo web) at localhost:8081"
   "build:Export the app for web (bun run export:web)"
@@ -39,16 +38,10 @@ cmd_lint() {
 }
 
 cmd_pipeline() {
-  # `lore all` is idempotent — import, sync, enrich, score, build, publish (README Quickstart).
-  # The LaunchAgent already runs this daily at 6:30am; this is for running it by hand.
   uv run lore all
 }
 
 cmd_deploy() {
-  # The app (web) normally ships by pushing main — the Vercel project builds from the
-  # repo-root vercel.json. This is the manual escape hatch documented in README's Deploy
-  # section: export, stage into .deploy/lore, upload prebuilt, pinned to the project id
-  # through app/.vercel/project.json so it can't land on the wrong Vercel project.
   (cd "$ROOT/app" && bun run deploy:web)
 }
 
@@ -57,7 +50,6 @@ cmd_gates() {
   cmd_typecheck
   cmd_lint
   cmd_test
-  # The pipeline package has its own pytest suite (pyproject.toml testpaths = ["tests"]).
   uv run pytest
 }
 
@@ -88,8 +80,6 @@ cmd___complete() {
   done
 }
 
-# Same table drives an fzf picker on bare invocation — only when it'd actually be
-# interactive, so a cron job or `lore pipeline | something` never gets asked anything.
 interactive_pick() {
   local lines
   lines="$(for entry in "${COMMANDS[@]}"; do

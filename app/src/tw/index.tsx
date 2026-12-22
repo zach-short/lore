@@ -9,12 +9,6 @@ import {
 } from "react-native";
 import { useCssElement } from "react-native-css";
 
-/* CSS-enabled wrappers around the primitives, per the Expo Tailwind setup:
-   react-native-css needs explicit wrapping, and doing it once here beats
-   polyfilling every React Native component (globalClassNamePolyfill: false).
-   useCssElement's `const` generics recurse over the primitive's full prop
-   union and overflow TS inference on Pressable/ScrollView, so it is shimmed
-   once here with the loose signature; the exported wrappers stay fully typed. */
 const cssElement = useCssElement as (
   component: React.ComponentType<object>,
   props: object,

@@ -7,10 +7,6 @@ import type {
   SeenEntry,
 } from "./types";
 
-/* Small deterministic corpus for unit tests. Numbers are chosen so each
-   threshold in the model (misery floor, evangelist bar, rewatch gate,
-   confidence bands) can be crossed from both sides. */
-
 export const zach: Member = {
   id: 1, username: "zachshort", name: "Zach",
   n: 900, mu: 3.0, sigma: 1.0, p75: 4.0, w: 0.9,

@@ -9,7 +9,6 @@ import { Text, TextInput, View } from "@/tw";
 
 import { ProfileRow, RowButton } from "./friend-rows";
 
-/** Search the signup roster by Letterboxd handle and send requests. */
 export function FriendSearch() {
   const scheme = useColorScheme();
   const [term, setTerm] = useState("");

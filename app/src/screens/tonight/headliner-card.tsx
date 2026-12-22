@@ -20,8 +20,6 @@ type HeadlinerCardProps = {
   ctx: CardContext;
 };
 
-/* The signature move: the app's job is to produce ONE answer, so rank #1 gets
-   the marquee, not a 24-up grid of equals. */
 export function HeadlinerCard({ item, ctx }: HeadlinerCardProps) {
   const { film, result } = item;
   const providers = providerSummary(film.pv, ctx.region);

@@ -12,7 +12,6 @@ type PosterProps = {
   className?: string;
 };
 
-/** TMDB poster with a titled placeholder when a film has no artwork. */
 export function Poster({ path, title, width, className }: PosterProps) {
   const scheme = useColorScheme();
   const palette = paletteFor(scheme);

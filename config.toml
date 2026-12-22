@@ -1,8 +1,5 @@
-# lore configuration. Members' Letterboxd profiles must be public.
-
 region = "US"
 
-# Contact for the polite User-Agent sent with RSS polls (SCOPING §4e).
 contact = "zmshort@wm.edu"
 
 # Streaming services to pre-check in the site's filter. Empty = no filter
@@ -12,7 +9,6 @@ contact = "zmshort@wm.edu"
 services = []
 
 [pool]
-# Candidate-pool discovery caps (SCOPING §7c): ~12 seed queries, capped total.
 max_films = 2500
 vote_floor = 200
 

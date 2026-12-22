@@ -8,7 +8,6 @@ type ChipProps = {
   onPress: () => void;
 };
 
-/** Toggle chip used for members and every filter dimension. */
 export function Chip({ label, isOn, hint, onPress }: ChipProps) {
   return (
     <Pressable

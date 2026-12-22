@@ -2,15 +2,7 @@ import { strFromU8, unzipSync } from "fflate";
 
 import { parseCsv } from "./csv";
 
-/* Client-side port of the pipeline importer's merge rule
-   (lore/ingest/importer.py): ratings.csv wins for current taste, diary
-   supplies dates and rewatches, watchlist.csv is an authoritative snapshot,
-   likes/films.csv sets the liked flag. The pipeline re-parses the raw zip
-   authoritatively after `lore pull`; this parse exists so onboarding can
-   show the member what their reel contains before it leaves the device. */
-
 export type ParsedFilm = {
-  /** slug when the URI is a letterboxd.com film URL, else title|year */
   key: string;
   slug: string | null;
   title: string | null;
@@ -19,9 +11,7 @@ export type ParsedFilm = {
   rating: number | null;
   liked: boolean;
   inWatchlist: boolean;
-  /** diary rows beyond the first watch */
   rewatchCount: number;
-  /** latest diary/watched date, YYYY-MM-DD */
   lastWatched: string | null;
 };
 
@@ -34,14 +24,11 @@ export type ExportCounts = {
 };
 
 export type ExportSummary = {
-  /** from profile.csv, else the letterboxd-<user>-… zip filename */
   username: string | null;
   displayName: string | null;
-  /** distinct films across all files */
   films: number;
   counts: ExportCounts;
   meanRating: number | null;
-  /** index i = (i + 1) / 2 stars, i.e. 0.5 through 5.0 */
   ratingHistogram: number[];
   firstActivity: string | null;
   lastActivity: string | null;
@@ -142,8 +129,6 @@ export function parseExportZip(bytes: Uint8Array, fileName: string): ParsedExpor
     if (rating !== null) diaryRatings.set(film.key, rating);
     counts.diary++;
   }
-  /* Diary ratings back-fill films the ratings snapshot misses; ratings.csv
-     below overwrites them, so the current-taste rule still holds. */
   for (const [key, rating] of diaryRatings) {
     const film = films.get(key);
     if (film) film.rating = rating;

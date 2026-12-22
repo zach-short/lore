@@ -7,7 +7,6 @@ import { useAuth } from "./auth-context";
 
 import type { Profile } from "@/lib/supabase";
 
-/** The signed-in member's own profiles row; null until onboarding creates it. */
 export function useProfile() {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;

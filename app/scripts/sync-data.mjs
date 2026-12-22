@@ -1,7 +1,3 @@
-/* Copies the pipeline's site/data.json into the app:
-   - public/data.json          → served same-origin on web (dev + static export)
-   - src/lib/data/snapshot.json → bundled offline fallback for native
-   Run `lore all` (repo root) first to refresh the payload itself. */
 import { copyFileSync, existsSync, mkdirSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

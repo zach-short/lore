@@ -6,7 +6,6 @@ import { useCssElement } from "react-native-css";
 type CssImageProps = React.ComponentProps<typeof ExpoImage>;
 
 function CssImage(props: CssImageProps) {
-  // Remap CSS object-fit/position (from className) onto expo-image props.
   // @ts-expect-error -- objectFit/objectPosition are CSS-only style keys
   const { objectFit, objectPosition, ...style } =
     StyleSheet.flatten(props.style) ?? {};

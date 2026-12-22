@@ -1,6 +1,3 @@
-/* Minimal RFC 4180 reader for Letterboxd export CSVs: quoted fields may hold
-   commas, doubled quotes, and newlines (film titles do all three). Returns one
-   record per row keyed by the header row, like Python's csv.DictReader. */
 export function parseCsv(text: string): Record<string, string>[] {
   const rows = splitRows(text.charCodeAt(0) === 0xfeff ? text.slice(1) : text);
   if (!rows.length) return [];

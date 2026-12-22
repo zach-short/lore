@@ -37,8 +37,6 @@ export function MemberPicker({ members, subset, note, onToggle }: MemberPickerPr
 
 type ConfidenceNoteLineProps = { note: ConfidenceNote };
 
-/* The once-at-the-top half of the wildcard story (see reasons.ts): members the
-   model is thin on are described here rather than badged on every card. */
 function ConfidenceNoteLine({ note }: ConfidenceNoteLineProps) {
   const parts: string[] = [];
   if (note.thin.length) {

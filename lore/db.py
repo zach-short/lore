@@ -179,8 +179,6 @@ def get_or_create_film(
             (title_norm, year),
         ).fetchone()
     if row is None and title_norm and year is not None:
-        # Converge with a row known by other keys: a slugless CSV stub can match
-        # a slugged film, and an RSS row (slug+tmdb) can adopt a CSV stub.
         candidates = conn.execute(
             "SELECT * FROM film WHERE title_norm=? AND year=?", (title_norm, year)
         ).fetchall()

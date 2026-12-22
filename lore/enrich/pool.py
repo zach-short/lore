@@ -12,7 +12,7 @@ from .. import db
 from ..config import Config
 from .tmdb import Tmdb
 
-PAGES_PER_SORT = 4  # ~80 films per sort per seed
+PAGES_PER_SORT = 4
 
 
 def _liked_films(conn: sqlite3.Connection) -> list[sqlite3.Row]:

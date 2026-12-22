@@ -64,10 +64,6 @@ export default function RootLayout() {
   );
 }
 
-/* Route guards: signed-in members with a finished onboarding see the app;
-   signed-in members without one are held at onboarding; everyone else gets
-   the box office. An unconfigured Supabase runs the app open — the bundled
-   data.json was never secret, and a lockout would only break local dev. */
 function RootNavigator() {
   const scheme = useColorScheme();
   const palette = paletteFor(scheme);

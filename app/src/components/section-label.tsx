@@ -8,7 +8,6 @@ type SectionLabelProps = {
   className?: string;
 };
 
-/** Billing-block eyebrow: the condensed-caps label that structures every screen. */
 export function SectionLabel({ children, className }: SectionLabelProps) {
   return (
     <Text

@@ -17,8 +17,6 @@ type ReasonContext = {
   feat: FeatBands;
 };
 
-/** One human sentence (or a few) per card — SCOPING §7d: if a recommendation
-    can't articulate itself, that's a model smell we surface, not hide. */
 export function reasonFor(
   film: Film,
   result: Evaluation,
@@ -81,9 +79,6 @@ export function reasonFor(
         : `${labels} scores well.`,
     );
   } else if (unseenNames.length && priorLed.length === unseenNames.length) {
-    /* Two different reasons the prior ends up carrying a pick, and saying the
-       wrong one is worse than saying nothing: a thin history, or a full one
-       whose ratings the content features just don't explain. */
     const thin = priorLed.filter((m) => m.n < THIN_HISTORY).map((m) => m.name);
     const weak = priorLed.filter((m) => m.n >= THIN_HISTORY).map((m) => m.name);
     if (thin.length) {
@@ -110,10 +105,6 @@ export type ConfidenceBadge =
   | { kind: "high" }
   | null;
 
-/** Per-card confidence badge. Members flagged lowconf are under the band for
-    every candidate, so naming them here would stamp the same badge on every
-    card — they are described once above the grid instead (see confidenceNote),
-    but their presence still blocks "high confidence". */
 export function confidenceBadge(
   film: Film,
   ctx: { subset: MemberId[]; membersById: Map<MemberId, Member>; conf: ConfBands },
@@ -145,8 +136,6 @@ export type ConfidenceNote = {
   weak: Member[];
 };
 
-/** The once-at-the-top half of the wildcard story: members whose confidence
-    never clears the band, described in terms of why the model is thin on them. */
 export function confidenceNote(
   subset: MemberId[],
   membersById: Map<MemberId, Member>,

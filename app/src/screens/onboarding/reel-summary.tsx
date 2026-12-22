@@ -8,7 +8,6 @@ type ReelSummaryProps = {
   summary: ExportSummary;
 };
 
-/** What the parse found, before it leaves the device. */
 export function ReelSummary({ summary }: ReelSummaryProps) {
   const rated = summary.ratingHistogram.reduce((a, b) => a + b, 0);
   const lines = [

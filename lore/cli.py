@@ -56,9 +56,6 @@ def main(argv: list[str] | None = None) -> None:
     args = parser.parse_args(argv)
     cfg = config_mod.load(args.root)
 
-    # App signups become members for every command, so a new friend who
-    # onboarded in the app flows through sync/score/build with no config edit.
-    # Offline runs degrade to config.toml members instead of failing.
     from .ingest import pull
 
     try:

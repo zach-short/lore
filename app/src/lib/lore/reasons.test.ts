@@ -122,7 +122,7 @@ describe("confidenceBadge", () => {
       sc: {
         "1": mkScore({ c: 0.9 }),
         "2": mkScore({ c: 0.9 }),
-        "3": mkScore({ c: 0.1 }), // Gabe is lowconf everywhere
+        "3": mkScore({ c: 0.1 }),
       },
     });
     expect(confidenceBadge(film, bctx())).toBeNull();

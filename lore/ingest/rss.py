@@ -124,7 +124,7 @@ def run(conn: sqlite3.Connection, cfg: Config) -> None:
     with httpx.Client(headers=headers, timeout=20, follow_redirects=True) as client:
         for i, member in enumerate(cfg.members):
             if i:
-                time.sleep(2)  # politeness spec §4e
+                time.sleep(2)
             url = f"https://letterboxd.com/{member.username}/rss/"
             try:
                 resp = _get(client, url)

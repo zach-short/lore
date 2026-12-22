@@ -9,8 +9,6 @@ const TABS = [
   { href: "/crew", label: "Crew" },
 ] as const;
 
-/* Web variant: a slim top bar instead of a bottom tab bar; the routes and
-   screens are identical to native (sanctioned divergence: navigation chrome). */
 export function AppTabs() {
   const pathname = usePathname();
 

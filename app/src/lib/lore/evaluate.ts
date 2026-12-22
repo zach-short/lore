@@ -24,7 +24,6 @@ export function anySeen(film: Film, memberIds: MemberId[]): boolean {
   return memberIds.some((id) => seenOf(film, id) !== null);
 }
 
-/** A member's actual rating on the shared z scale. */
 export function actualZ(member: Member, rating: number): number {
   return (rating - member.mu) / (member.sigma || 0.75);
 }
@@ -36,7 +35,6 @@ export function aggregate(zs: number[], agg: Aggregation): number {
   return zs.reduce((sum, z) => sum + z, 0) / zs.length;
 }
 
-/** Group stars over `ids`: real ratings where they exist, predictions elsewhere. */
 export function starsFor(ids: MemberId[], film: Film): number | null {
   let sum = 0;
   let count = 0;
@@ -58,7 +56,6 @@ export function starsFor(ids: MemberId[], film: Film): number | null {
 
 const REJECTED: Evaluation = { ok: false, key: 0, ann: null, star: null };
 
-/** The misery floor only trusts predictions confident enough to veto with. */
 function violatesMiseryFloor(
   score: Score,
   ctx: EvaluationContext,

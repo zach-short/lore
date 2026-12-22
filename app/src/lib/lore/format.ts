@@ -14,7 +14,6 @@ export function langName(code: string | null | undefined): string {
   return LANGS[code] ?? code.toUpperCase();
 }
 
-/** Strip ad-tier and channel-reseller suffixes so one service reads as one chip. */
 export function canonProvider(name: string): string {
   return name
     .replace(/\s+(standard\s+)?with\s+ads$/i, "")
@@ -22,7 +21,6 @@ export function canonProvider(name: string): string {
     .trim();
 }
 
-/** Human label for a model feature key like `g:Drama`, `kw:heist`, `d:Nolan`. */
 export function featLabel(feature: string): string {
   const i = feature.indexOf(":");
   const kind = feature.slice(0, i);
@@ -31,7 +29,7 @@ export function featLabel(feature: string): string {
   if (kind === "d") return `dir. ${name}`;
   if (kind === "l") return `${langName(name)}-language`;
   if (kind === "rt") return `${name} min`;
-  return name; // genres, cast, decades read fine as-is
+  return name;
 }
 
 export function starStr(value: number): string {

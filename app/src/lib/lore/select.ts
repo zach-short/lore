@@ -39,7 +39,6 @@ export function buildContext(
   };
 }
 
-/** Filter → evaluate → rank. Ties break toward the better-known film. */
 export function computeResults(
   data: LoreData,
   selection: Selection,

@@ -6,27 +6,19 @@ import { supabase } from "@/lib/supabase";
 
 import type { FriendshipEdge, Profile } from "@/lib/supabase";
 
-/* Both foreign keys point at profiles, so PostgREST needs the constraint
-   names to know which embed is which. */
 const EDGE_SELECT =
   "id, requester_id, addressee_id, status, created_at, responded_at, " +
   "requester:profiles!friendships_requester_id_fkey(*), " +
   "addressee:profiles!friendships_addressee_id_fkey(*)";
 
 export type FriendsState = {
-  /** accepted friends' profiles */
   friends: Profile[];
-  /** accepted-edge id per friend profile id (unfriend needs the edge) */
   edgeIdByFriendId: Record<string, string>;
-  /** pending edges someone sent me */
   incoming: FriendshipEdge[];
-  /** pending edges I sent */
   outgoing: FriendshipEdge[];
-  /** every profile id I already have an edge with (any status) */
   linkedIds: Set<string>;
 };
 
-/** The signed-in member's friend graph, both directions, derived in one read. */
 export function useFriends() {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
@@ -65,11 +57,9 @@ export function useFriends() {
   });
 }
 
-/** Search the roster by Letterboxd handle or display name; self excluded. */
 export function useFriendSearch(term: string) {
   const { session } = useAuth();
   const userId = session?.user.id ?? null;
-  /* Commas and parens would splice into the .or() filter syntax. */
   const clean = term.trim().replace(/[,()]/g, "");
   return useQuery({
     queryKey: queryKeys.friends.search(userId ?? "anonymous", clean),
@@ -89,7 +79,6 @@ export function useFriendSearch(term: string) {
   });
 }
 
-/** Request / accept / remove, all invalidating the one edges query. */
 export function useFriendActions() {
   const { session } = useAuth();
   const queryClient = useQueryClient();
@@ -123,7 +112,6 @@ export function useFriendActions() {
     onSuccess: invalidate,
   });
 
-  /* Decline, cancel, and unfriend are all the same delete. */
   const remove = useMutation({
     mutationFn: async (edgeId: string) => {
       const { error } = await supabase

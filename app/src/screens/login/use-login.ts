@@ -5,8 +5,6 @@ import { STRINGS } from "@/lib/strings";
 
 export type LoginMode = "sign-in" | "sign-up";
 
-/* Successful sign-in surfaces nowhere here: onAuthStateChange flips the root
-   layout's route guards and the router leaves this screen on its own. */
 export function useLogin() {
   const [mode, setMode] = useState<LoginMode>("sign-in");
   const [email, setEmail] = useState("");
@@ -45,7 +43,6 @@ export function useLogin() {
         if (authError) {
           setError(authError.message);
         } else if (!data.session) {
-          /* email confirmation is on for this project */
           setNotice(STRINGS.login.confirmSent);
           setMode("sign-in");
         }

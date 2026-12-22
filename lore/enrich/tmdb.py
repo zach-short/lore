@@ -39,7 +39,7 @@ class Tmdb:
     ):
         headers = {"User-Agent": user_agent, "Accept": "application/json"}
         self._params: dict[str, str] = {}
-        if key.startswith("eyJ"):  # v4 read access token
+        if key.startswith("eyJ"):
             headers["Authorization"] = f"Bearer {key}"
         else:
             self._params["api_key"] = key
@@ -157,7 +157,6 @@ def store_movie(
         conn, film_id, (payload.get("watch/providers") or {}).get("results") or {},
         region,
     )
-    # Fill film-level gaps from TMDB and flag shorts (SCOPING §5 edge cases).
     year = int(release[:4]) if release and release[:4].isdigit() else None
     film = conn.execute("SELECT * FROM film WHERE id=?", (film_id,)).fetchone()
     kind = film["kind"]

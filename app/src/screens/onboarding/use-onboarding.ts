@@ -103,7 +103,6 @@ export function useOnboarding() {
       return userId;
     },
     onSuccess: (userId) => {
-      /* the root layout's guard flips once the profile query sees onboarded_at */
       queryClient.invalidateQueries({ queryKey: queryKeys.auth.profile(userId) });
     },
   });
@@ -114,8 +113,6 @@ export function useOnboarding() {
     });
   };
 
-  /* Soft check against the crew the pipeline already knows; data.json is the
-     only member list the app has, and it being stale is not a reason to block. */
   const knownUsernames = (dataQuery.data?.members ?? []).map((m) => m.username);
   const isUnknownUsername =
     username.trim().length > 0 &&

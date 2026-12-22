@@ -71,7 +71,7 @@ def build_catalog() -> dict[int, dict]:
     thriller_kws = [["heist", "neo-noir"], ["serial killer", "slow burn"],
                     ["heist", "con artist"], ["neo-noir", "revenge"],
                     ["slow burn", "revenge"], ["heist", "serial killer"]]
-    for i in range(24):  # english thrillers
+    for i in range(24):
         films.append(_movie(
             i, f"Nightfall {i}", 1990 + i, ["Thriller", "Crime"],
             thriller_kws[i % 6],
@@ -80,7 +80,7 @@ def build_catalog() -> dict[int, dict]:
             "en", 96 + (i % 5) * 12, 6.4 + (i % 5) * 0.4, 350 + i * 90,
             40 + i, ["Netflix"] if i % 3 == 0 else (["Max"] if i % 3 == 1 else []),
         ))
-    for i in range(24, 34):  # comedies
+    for i in range(24, 34):
         films.append(_movie(
             i, f"Sunny Side {i}", 2000 + i - 24, ["Comedy", "Romance"],
             [["road trip", "romance"], ["romance", "coming of age"]][i % 2],
@@ -88,7 +88,7 @@ def build_catalog() -> dict[int, dict]:
             88 + (i % 4) * 6, 5.9 + (i % 4) * 0.3, 260 + i * 40, 30 + i,
             ["Hulu"] if i % 2 else [],
         ))
-    for i in range(34, 42):  # korean thrillers
+    for i in range(34, 42):
         films.append(_movie(
             i, f"Han River {i}", 2005 + i - 34, ["Thriller", "Drama"],
             [["revenge", "slow burn"], ["serial killer", "neo-noir"]][i % 2],
@@ -96,7 +96,6 @@ def build_catalog() -> dict[int, dict]:
             110 + (i % 3) * 10, 7.0 + (i % 3) * 0.3, 420 + i * 60, 55 + i,
             ["Netflix"] if i % 2 else [],
         ))
-    # Deliberate resolution traps:
     films.append(_movie(90, "The Double", 2013, ["Thriller"], [["neo-noir"]][0],
                         "Mira Chase", ["Actor A"], "en", 93, 6.8, 900, 20, []))
     films.append(_movie(91, "The Double", 2013, ["Drama"], [["slow burn"]][0],
@@ -177,8 +176,8 @@ def _brief(f: dict) -> dict:
 def make_zip(
     path: Path,
     username: str,
-    ratings: list[tuple],          # (title, year, rating, date, slug_or_none)
-    watchlist: list[tuple] = (),   # (title, year, slug_or_none)
+    ratings: list[tuple],
+    watchlist: list[tuple] = (),
     likes: list[tuple] = (),
     uri_style: str = "slug",
 ) -> Path:

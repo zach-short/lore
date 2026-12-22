@@ -17,17 +17,17 @@ from . import features as F
 
 MODEL_VERSION = "content-v1"
 
-K_SIGMA = 25          # shrinkage strength for σ̂ (SCOPING §7a)
-N_BLEND = 40          # w_u = n / (n + 40)
-LIKE_Z = 0.75         # like-without-rating pseudo-signal
-WATCHLIST_Z = 0.3     # watchlist profile-only signal
-QUALITY_M = 500       # Bayesian damping mass for TMDB rating
+K_SIGMA = 25
+N_BLEND = 40
+LIKE_Z = 0.75
+WATCHLIST_Z = 0.3
+QUALITY_M = 500
 PRIOR_QUALITY_W = 0.6
 PRIOR_GROUP_W = 0.4
-HEAVY_RATER_MIN = 100  # members whose taste forms the group prior
-CAL_MIN_N = 20        # own calibration fit below this uses the pooled fit
+HEAVY_RATER_MIN = 100
+CAL_MIN_N = 20
 Z_CLAMP = 3.0
-SUPPORT_MIN = 3       # a feature "encountered" ≥3 times counts toward support
+SUPPORT_MIN = 3
 SIGMA_FLOOR = 0.25
 DEFAULT_SIGMA = 0.75
 DEFAULT_MU = 3.2
@@ -81,8 +81,6 @@ class Scorer:
         self.group_mu = DEFAULT_MU
         self.group_sigma = DEFAULT_SIGMA
 
-    # ---------------- fitting ----------------
-
     def fit(
         self,
         exclude: dict[int, set[int]] | None = None,
@@ -100,7 +98,6 @@ class Scorer:
         for r in rows:
             by_member.setdefault(r["member_id"], []).append(r)
 
-        # Pooled spread of ratings around each member's own mean.
         sq_sum, n_sum, all_ratings = 0.0, 0, []
         prelim: dict[int, tuple[float, list[float]]] = {}
         for mid, its in by_member.items():
@@ -142,7 +139,7 @@ class Scorer:
                 mm.p75 = _percentile(sorted(ratings), 0.75)
 
             profile: dict[str, float] = {}
-            points: list[tuple[int, float]] = []  # (film_id, z) for calibration
+            points: list[tuple[int, float]] = []
             for r in its:
                 fid = r["film_id"]
                 if fid in held:
@@ -150,7 +147,6 @@ class Scorer:
                 unit = self.units.get(fid)
                 if unit is None:
                     continue
-                # feature exposure (for confidence support): any watched/rated film
                 if r["watched"] or r["rating"] is not None:
                     for feat in unit:
                         mm.feature_counts[feat] = mm.feature_counts.get(feat, 0) + 1
@@ -220,8 +216,6 @@ class Scorer:
         for fid in self.vecs:
             zs = [self._content_z(mm, fid) for mm in heavy]
             self.group_taste[fid] = sum(zs) / len(zs)
-
-    # ---------------- prediction ----------------
 
     def _cosine(self, profile: dict[str, float], film_id: int) -> float:
         unit = self.units[film_id]

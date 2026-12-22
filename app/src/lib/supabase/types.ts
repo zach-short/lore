@@ -1,8 +1,3 @@
-/* Hand-written row types for the tables in
-   supabase/migrations/20260826042223_movienight_auth_and_uploads.sql.
-   Regenerate-by-hand when the migration changes; there is no codegen without
-   a linked project. */
-
 export type Profile = {
   id: string;
   letterboxd_username: string;
@@ -23,7 +18,6 @@ export type FriendshipRow = {
   responded_at: string | null;
 };
 
-/** Edge row with both profiles embedded (PostgREST FK joins). */
 export type FriendshipEdge = FriendshipRow & {
   requester: Profile;
   addressee: Profile;

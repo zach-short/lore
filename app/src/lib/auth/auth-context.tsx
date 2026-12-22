@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 
 export type AuthState = {
   session: Session | null;
-  /** true until the persisted session has been read back */
   isHydrating: boolean;
 };
 

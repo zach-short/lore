@@ -9,8 +9,6 @@ type MemberScoreChipsProps = {
   membersById: Map<MemberId, Member>;
 };
 
-/** Per-member verdicts: filled chip = has seen it (their real rating),
-    outlined chip = the model's prediction for them. */
 export function MemberScoreChips({
   film,
   subset,

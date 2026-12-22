@@ -50,7 +50,7 @@ def test_import_idempotent_and_merge_rules(project):
         likes=[("Nightfall 0", 1990, "nightfall-0-1990")],
     )
     importer.run(conn, cfg, [zpath])
-    importer.run(conn, cfg, [zpath])  # re-import must not duplicate
+    importer.run(conn, cfg, [zpath])
 
     n_int = conn.execute("SELECT count(*) c FROM interaction").fetchone()["c"]
     n_diary = conn.execute("SELECT count(*) c FROM diary_entry").fetchone()["c"]
@@ -90,7 +90,6 @@ def test_boxd_uri_falls_back_to_title_identity(project):
 
 def test_rss_parse_apply_and_convergence(project):
     cfg, conn = project
-    # CSV stub first (slugless), then RSS for the same film must converge.
     zpath = make_zip(
         cfg.exports_dir / "letterboxd-zach-2026.zip",
         "zach",
@@ -100,13 +99,13 @@ def test_rss_parse_apply_and_convergence(project):
     importer.run(conn, cfg, [zpath])
     author, items = rss.parse_feed(RSS_XML.encode())
     assert author == "Zach Short"
-    assert len(items) == 2  # list item skipped
+    assert len(items) == 2
     assert items[0]["tmdb_id"] == 9000 and items[0]["rewatch"] is True
     assert items[1]["tmdb_tv_id"] == 777 and items[1]["tmdb_id"] is None
 
     mid = db.get_member(conn, "zach")["id"]
     rss.apply_items(conn, mid, items)
-    rss.apply_items(conn, mid, items)  # replay must be idempotent
+    rss.apply_items(conn, mid, items)
 
     films = conn.execute(
         "SELECT * FROM film WHERE title_norm='nightfall 0'"
@@ -119,7 +118,6 @@ def test_rss_parse_apply_and_convergence(project):
     row = conn.execute(
         "SELECT * FROM interaction WHERE member_id=? AND film_id=?", (mid, f["id"])
     ).fetchone()
-    # RSS activity (2026-08-15) is newer than the export rating (2026-01-05)
     assert row["rating"] == 4.0 and row["liked"] == 1
     assert row["rewatch_count"] == 1
 

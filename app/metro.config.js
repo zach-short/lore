@@ -9,7 +9,5 @@ const config = getDefaultConfig(__dirname);
 module.exports = withNativewind(config, {
   // Inlining variables breaks PlatformColor inside CSS variables on native.
   inlineVariables: false,
-  // className support is added explicitly through src/tw wrappers instead of
-  // patching every React Native primitive.
   globalClassNamePolyfill: false,
 });

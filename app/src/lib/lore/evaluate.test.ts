@@ -41,7 +41,6 @@ describe("starsFor", () => {
       seen: { "1": mkSeen({ r: 5.0 }) },
       sc: { "1": mkScore({ s: 1.0 }), "2": mkScore({ s: 3.0 }) },
     });
-    // Zach's real 5.0 wins over his prediction; Colin falls back to predicted.
     expect(starsFor([1, 2], film)).toBeCloseTo(4.0);
   });
 
@@ -126,12 +125,10 @@ describe("evangelist", () => {
     expect(res.ok).toBe(true);
     expect(res.ann).toMatchObject({ kind: "evangelist", rating: 4.5 });
     if (res.ann?.kind === "evangelist") expect(res.ann.who.id).toBe(zach.id);
-    // Aggregates over the others only.
     expect(res.key).toBeCloseTo((0.2 + 0.1) / 2);
   });
 
   it("holds the seer to their own 75th percentile when higher than 4.0", () => {
-    // Colin's p75 is 4.5, so a 4.0 is not evangelism for him.
     const film = mkFilm({ seen: { "2": mkSeen({ r: 4.0 }) } });
     expect(evaluateFilm(film, ctx()).ok).toBe(false);
     const raved = mkFilm({ seen: { "2": mkSeen({ r: 4.5 }) } });
@@ -168,7 +165,6 @@ describe("rewatch", () => {
   });
 
   it("needs the seers to have loved it on their own scales", () => {
-    // Zach 4.5 (z=1.5) and Colin 4.0 (z=1.0): mean 1.25 ≥ 0.5 → ok.
     const loved = mkFilm({
       seen: { "1": mkSeen({ r: 4.5 }), "2": mkSeen({ r: 4.0 }) },
     });
@@ -176,7 +172,6 @@ describe("rewatch", () => {
     expect(res.ok).toBe(true);
     expect(res.ann?.kind).toBe("rewatch");
 
-    // Zach 3.0 (z=0) and Colin 3.5 (z=0): mean 0 < 0.5 → rejected.
     const merelyFine = mkFilm({
       seen: { "1": mkSeen({ r: 3.0 }), "2": mkSeen({ r: 3.5 }) },
     });
@@ -190,7 +185,6 @@ describe("rewatch", () => {
     });
     const res = evaluateFilm(film, ctx());
     expect(res.ok).toBe(true);
-    // zach z=1.0, colin z=1.0, gabe predicted 0.7
     expect(res.key).toBeCloseTo((1.0 + 1.0 + 0.7) / 3);
   });
 
@@ -216,7 +210,6 @@ describe("rewatch", () => {
 
 describe("subset independence", () => {
   it("changing tonight's subset re-scopes everything", () => {
-    // Gabe has seen it; with Gabe out (non-strict) it's a blind-spot candidate.
     const film = mkFilm({ seen: { "3": mkSeen({ r: 3.0 }) } });
     expect(evaluateFilm(film, mkContext()).ok).toBe(false);
     const res = evaluateFilm(film, mkContext({ subset: [1, 2] }));

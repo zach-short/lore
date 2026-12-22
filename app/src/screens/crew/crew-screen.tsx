@@ -67,7 +67,6 @@ function CrewBody({ data }: CrewBodyProps) {
 
   if (crew.isPending) return <DataLoading />;
 
-  /* Unfriending needs the accepted edge; look it up per crew profile. */
   const friends = friendsQuery.data;
   const edgeIdForUsername = (username: string): string | null => {
     const profile = (friends?.friends ?? []).find(

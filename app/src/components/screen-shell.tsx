@@ -9,8 +9,6 @@ type ScreenShellProps = {
   children: ReactNode;
 };
 
-/** Screen chrome: token background, native status-bar inset, and a readable
-    column on wide viewports (web gets its inset from the top nav instead). */
 export function ScreenShell({ children }: ScreenShellProps) {
   const insets = useSafeAreaInsets();
   const paddingTop = Platform.OS === "web" ? 0 : insets.top;

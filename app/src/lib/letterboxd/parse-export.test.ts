@@ -78,7 +78,6 @@ describe("parseExportZip", () => {
     expect(heat.rewatchCount).toBe(1);
     expect(heat.lastWatched).toBe("2024-06-01");
     expect(heat.watched).toBe(true);
-    /* diary back-fills films missing from ratings.csv */
     expect(byKey.get("stalker")!.rating).toBe(5);
     expect(byKey.get("stalker")!.liked).toBe(true);
     expect(byKey.get("playtime")!.inWatchlist).toBe(true);
@@ -97,10 +96,9 @@ describe("parseExportZip", () => {
       watchlist: 1,
       likes: 1,
     });
-    /* heat 5, alien 3.5, stalker 5 */
     expect(summary.meanRating).toBeCloseTo(4.5);
-    expect(summary.ratingHistogram[9]).toBe(2); // two 5s
-    expect(summary.ratingHistogram[6]).toBe(1); // one 3.5
+    expect(summary.ratingHistogram[9]).toBe(2);
+    expect(summary.ratingHistogram[6]).toBe(1);
     expect(summary.firstActivity).toBe("2024-02-01");
     expect(summary.lastActivity).toBe("2024-06-01");
   });

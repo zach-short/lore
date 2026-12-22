@@ -43,7 +43,6 @@ export type FilterCatalogs = {
   genres: Record<string, number>;
 };
 
-/** Counts across the whole payload, used to build the filter option lists. */
 export function buildCatalogs(films: Film[]): FilterCatalogs {
   const services: Record<string, number> = {};
   const decades: Record<number, number> = {};
